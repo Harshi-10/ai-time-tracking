@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AI Time Tracker</title>
+<link rel="stylesheet" href="src/styles.css" />
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.24.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.24.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.24.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+<div id="app" class="app-root">
+<!-- Landing / Auth -->
+<main id="auth-screen" class="centered">
+<div class="card">
+<h1>AI Daily Time Tracker</h1>
+<p>Log your day in minutes and visualise how your 24 hours are spent.</p>
+<div id="auth-buttons">
+<button id="google-signin">Continue with Google</button>
+<button id="email-signin">Sign in with Email</button>
+</div>
+<p class="muted">You will need a Firebase project and to enable Auth + Firestore.</p>
+</div>
+</main>
+
+
+<!-- App Shell -->
+<div id="app-shell" class="hidden">
+<header class="topbar">
+<div class="brand">⏱️ AI Time Tracker</div>
+<div class="controls">
+<input id="date-picker" type="date" />
+<button id="signout">Sign out</button>
+</div>
+</header>
+
+
+<section class="container">
+<aside class="left-panel">
+<div class="card small">
+<h3>Add Activity</h3>
+<label>Activity</label>
+<input id="activity-title" placeholder="e.g., Focused Work" />
+<label>Category</label>
+<select id="activity-category">
+<option value="Work">Work</option>
+<option value="Study">Study</option>
+<option value="Sleep">Sleep</option>
+<option value="Entertainment">Entertainment</option>
+<option value="Exercise">Exercise</option>
+<option value="Other">Other</option>
+</select>
+<label>Duration (minutes)</label>
+<input id="activity-duration" type="number" min="1" max="1440" />
+<div class="row">
+<button id="add-activity">Add</button>
+<button id="analyse" class="secondary">Analyse</button>
+</html>
